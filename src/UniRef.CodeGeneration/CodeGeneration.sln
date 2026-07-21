@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UniRef.CodeGeneration", "UniRef.CodeGeneration\UniRef.CodeGeneration.csproj", "{8C9F0567-6EDB-48DA-B371-8D2B5225F8F4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UniRef.CodeGeneration.Examples", "UniRef.CodeGeneration.Examples\UniRef.CodeGeneration.Examples.csproj", "{CDCB73E1-7B2D-449F-B2FB-72C62CBC0DBA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8C9F0567-6EDB-48DA-B371-8D2B5225F8F4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8C9F0567-6EDB-48DA-B371-8D2B5225F8F4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8C9F0567-6EDB-48DA-B371-8D2B5225F8F4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8C9F0567-6EDB-48DA-B371-8D2B5225F8F4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CDCB73E1-7B2D-449F-B2FB-72C62CBC0DBA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CDCB73E1-7B2D-449F-B2FB-72C62CBC0DBA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CDCB73E1-7B2D-449F-B2FB-72C62CBC0DBA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CDCB73E1-7B2D-449F-B2FB-72C62CBC0DBA}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
