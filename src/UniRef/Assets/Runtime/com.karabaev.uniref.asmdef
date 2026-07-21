@@ -1,0 +1,16 @@
+{
+    "name": "com.karabaev.uniref",
+    "rootNamespace": "com.karabaev.uniref",
+    "references": [
+        "com.karabaev.utilities.unity"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

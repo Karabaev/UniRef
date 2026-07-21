@@ -1,0 +1,6 @@
+﻿# ExampleUniRefComponent.cs deliberately contains the `_error1`..`Error10` misuse cases that UNIREF001/UNIREF002
+# exist to catch, so this project would never compile at their real severity. Downgrade them here - and only here -
+# so the examples stay visible and the solution still builds.
+[*.cs]
+dotnet_diagnostic.UNIREF001.severity = warning
+dotnet_diagnostic.UNIREF002.severity = warning

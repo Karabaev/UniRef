@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>netstandard2.0</TargetFramework>
+        <LangVersion>8</LangVersion>
+        <IncludeBuildOutput>false</IncludeBuildOutput>
+        <DevelopmentDependency>true</DevelopmentDependency>
+        <IsRoslynComponent>true</IsRoslynComponent>
+        <AssemblyName>UniRefGenerator</AssemblyName> <!-- A dotted assembly name does not work in Unity-->
+        <Nullable>enable</Nullable>
+        <!-- RS2008: analyzer release tracking. This generator ships inside a Unity package, not as a versioned
+             NuGet analyzer, so AnalyzerReleases.*.md files would have no consumer. -->
+        <NoWarn>$(NoWarn);RS2008</NoWarn>
+    </PropertyGroup>
+
+    <!-- Opt-in: `dotnet build -p:DebugGenerator=true` bakes in the Debugger.Launch() call used to attach to a
+         generator running inside a real Unity compile. Deliberately not tied to $(Configuration) so an ordinary
+         Debug build - including the one Rider's DebugRoslynComponent profile makes - never pops a JIT dialog. -->
+    <PropertyGroup Condition="'$(DebugGenerator)' == 'true'">
+        <DefineConstants>$(DefineConstants);DEBUG_GENERATOR</DefineConstants>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.CodeAnalysis.Common" Version="4.3.0" />
+        <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.3.0" PrivateAssets="all" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Include="$(OutputPath)\$(AssemblyName).dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    </ItemGroup>
+
+
+    <Target Name="CopyAnalyzerToUnityPackage" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+        <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(MSBuildProjectDirectory)\..\..\UniRef\Assets\Runtime" />
+    </Target>
+
+</Project>
